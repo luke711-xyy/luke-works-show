@@ -13,7 +13,7 @@ export const mosicProject = {
   description:
     "MOSIC 是一座可航行的音乐宇宙。选曲生成像素星球，沿着同一首歌发现其他听众，在星图旁与自己的舰载副驾对话。",
   introduction: [
-    "第一次登舰时，选三首歌就能生成一颗像素星球。沿着一首共同选过的歌，可以拜访另一位听众的公开星球，听对方的唱片架，翻看公开的音乐片段，再挑一首歌继续航行。",
+    "第一次登舰时，选三首歌就能生成一颗像素星球。沿着一首共同选过的歌，可以拜访另一位听众的公开星球，听对方的唱片架，翻看公开的 Moment，再挑一首歌继续航行。",
     "网页和 Mac 应用共用驾驶舱与音乐宇宙。舰载副驾可以缩在星图旁，也可以展开查找歌曲、播放推荐和翻阅通讯记录。",
   ],
   decisions: [
@@ -71,7 +71,7 @@ export const mosicProject = {
   demoLabel: "打开网页端",
   actions: [
     {
-      label: "下载 Mac 版 v0.1.5",
+      label: "下载 Mac 版 v0.1.5（Apple Silicon）",
       href: "https://moodverse-care.pages.dev/desktop/",
     },
   ],
