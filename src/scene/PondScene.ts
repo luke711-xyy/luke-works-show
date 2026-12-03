@@ -207,7 +207,7 @@ export class PondScene {
   private pointer = { x: -1000, y: -1000, active: false };
   private tapDisturbance: TapDisturbance | null = null;
   private focused: ProjectId | null = null;
-  private selected: ProjectId = "mosic";
+  private selected: ProjectId = projects[0].id;
   private detail = false;
   private hovered: ProjectId | null = null;
   private hoverProject: ProjectId | null = null;

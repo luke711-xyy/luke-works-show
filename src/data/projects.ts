@@ -54,6 +54,7 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  woxelProject,
   mosicProject,
   {
     id: "meet-countdown",
@@ -112,7 +113,6 @@ export const projects: Project[] = [
     repo: "https://github.com/luke711-xyy/Water-Reminder",
     cover: "b195d1b3b2c5d7c544e03377ecdf0663.png",
   },
-  woxelProject,
   {
     id: "moce-film",
     title: "Moce Designer",

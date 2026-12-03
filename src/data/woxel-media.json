@@ -36,6 +36,15 @@
     "caption": "编辑器内的 MARD 221 色卡用于限色和重新分配颜色。"
   },
   {
+    "id": "woxel-web-assistant",
+    "kind": "image",
+    "source": "Woxel 网页编辑器实机截图，示例模型对话触发云渡驿的实际打印检查",
+    "clear": "/project-media/woxel/woxel-web-assistant.09d6f6f2a8a8.webp",
+    "width": 2200,
+    "height": 1408,
+    "caption": "网站对话示例。左侧是云渡驿，右侧显示用户提问、打印检查的工具记录，以及助手根据检查结果给出的回复。"
+  },
+  {
     "id": "woxel-tideclock-harbor",
     "kind": "image",
     "source": "https://woxel.luke-xu.asia/release/art/tideclock-harbor.webp",

@@ -1,4 +1,6 @@
 import { projectIds, type ProjectId } from "./data/projects";
+export const galleryOrder = projectIds.join(",");
+
 export type NavigationState = {
   page: "pond" | "works";
   selected: ProjectId;
@@ -25,10 +27,29 @@ export function parseLocation(path: string, search: string): NavigationState {
   const focus = projectFromSlug(new URLSearchParams(search).get("focus"));
   return {
     page: path.startsWith("/works") ? "works" : "pond",
-    selected: detail ?? focus ?? "mosic",
+    selected: detail ?? focus ?? projectIds[0],
     detail: path.startsWith("/works/") ? detail : null,
   };
 }
+export function restoreNavigation(
+  path: string,
+  search: string,
+  saved: {
+    folio?: boolean;
+    galleryOrder?: string;
+    selected?: ProjectId;
+    scroll?: number;
+  } | null,
+) {
+  const state = parseLocation(path, search);
+  const current = saved?.folio && saved.galleryOrder === galleryOrder;
+  if (current && isProjectId(saved.selected)) state.selected = saved.selected;
+  return {
+    state,
+    scroll: current && Number.isFinite(saved.scroll) ? saved.scroll : undefined,
+  };
+}
+
 export function navigationUrl(state: NavigationState) {
   return state.page === "pond"
     ? "/"
@@ -65,6 +86,7 @@ export function commitNavigation(
     browser,
     {
       folio: true,
+      galleryOrder,
       scroll,
       selected: next.selected,
       detailEntry: Boolean(next.detail) && !replace,

@@ -29,7 +29,7 @@ describe("navigation and project truth", () => {
   it("supports direct detail links and malformed paths safely", () => {
     expect(parseLocation("/works/mosic", "").detail).toBe("mosic");
     expect(parseLocation("/works/%E0%A4%A", "").detail).toBeNull();
-    expect(parseLocation("/", "?focus=unknown").selected).toBe("mosic");
+    expect(parseLocation("/", "?focus=unknown").selected).toBe("worldmaker");
   });
   it.each(["worldmaker", "woxel"])(
     "resolves %s detail and focus links to Woxel",
@@ -46,6 +46,13 @@ describe("navigation and project truth", () => {
       expect(navigationUrl(focus)).toBe("/works?focus=woxel");
     },
   );
+  it("puts Woxel first and MOSIC immediately to its right", () => {
+    expect(projects.slice(0, 2).map((project) => project.id)).toEqual([
+      "worldmaker",
+      "mosic",
+    ]);
+    expect(parseLocation("/works", "").selected).toBe("worldmaker");
+  });
   it("has eight distinct work entries with supplied media", () => {
     expect(new Set(projects.map((p) => p.id)).size).toBe(8);
     for (const p of projects) {

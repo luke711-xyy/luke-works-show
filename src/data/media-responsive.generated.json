@@ -119,11 +119,6 @@
     "width": 720,
     "height": 467
   },
-  "mosic-onboarding": {
-    "src": "/media-mobile/mosic-onboarding-clear-720.02405e016c88.webp",
-    "width": 720,
-    "height": 405
-  },
   "mosic-shared-track": {
     "src": "/media-mobile/mosic-shared-track-clear-720.50232448863f.webp",
     "width": 720,
@@ -133,16 +128,6 @@
     "src": "/media-mobile/mosic-copilot-clear-720.0bc70518fd30.webp",
     "width": 720,
     "height": 467
-  },
-  "mosic-mac-connection": {
-    "src": "/media-mobile/mosic-mac-connection-clear-720.64b040ce5929.webp",
-    "width": 720,
-    "height": 562
-  },
-  "mosic-offline-radio": {
-    "src": "/media-mobile/mosic-offline-radio-clear-720.bf1887cd7bc1.webp",
-    "width": 720,
-    "height": 562
   },
   "mosic-planet": {
     "src": "/media-mobile/mosic-planet-clear-720.92d70ae4aff6.webp",
@@ -168,6 +153,11 @@
     "src": "/media-mobile/woxel-editor-palette-clear-720.3466080f8885.webp",
     "width": 720,
     "height": 450
+  },
+  "woxel-web-assistant": {
+    "src": "/media-mobile/woxel-web-assistant-clear-720.e17ecd07df7b.webp",
+    "width": 720,
+    "height": 461
   },
   "woxel-tideclock-harbor": {
     "src": "/media-mobile/woxel-tideclock-harbor-clear-720.713974010045.webp",

@@ -70,7 +70,7 @@ const create = (
     pick: () => {},
     error: () => {},
   });
-  pond.setNavigation({ page, selected: "mosic", detail: null }, 0, true);
+  pond.setNavigation({ page, selected: "worldmaker", detail: null }, 0, true);
   return pond;
 };
 const meshes = (scene: THREE.Scene) => {
@@ -390,7 +390,9 @@ describe("one rendered gallery frame for leaf, title and hit target", () => {
         .flatMap((p) => p.children)
         .find((p) => p.renderOrder === 40)!;
       const check = () => {
-        const entry = frames.at(-1)!.projects.find((p) => p.id === "mosic")!;
+        const entry = frames
+          .at(-1)!
+          .projects.find((p) => p.id === "worldmaker")!;
         const expected = new THREE.Vector3(
           0,
           0,
@@ -404,16 +406,16 @@ describe("one rendered gallery frame for leaf, title and hit target", () => {
         return entry;
       };
       const before = check();
-      expect(pond.projectAt(before.title.x, before.title.y)).toBe("mosic");
+      expect(pond.projectAt(before.title.x, before.title.y)).toBe("worldmaker");
       pond.setScroll(60, 200);
       // Input alone does not move one layer ahead of the last rendered scene.
       expect(
-        frames.at(-1)!.projects.find((p) => p.id === "mosic")!.title,
+        frames.at(-1)!.projects.find((p) => p.id === "worldmaker")!.title,
       ).toEqual(before.title);
       advance();
       const after = check();
       expect(after.title.x - before.title.x).toBeCloseTo(-60, 3);
-      expect(pond.projectAt(after.title.x, after.title.y)).toBe("mosic");
+      expect(pond.projectAt(after.title.x, after.title.y)).toBe("worldmaker");
       expect(pond.projectAt(0, 0)).toBeNull();
       pond.dispose();
     },
@@ -517,8 +519,8 @@ describe("mobile scene work budget", () => {
     job();
     expect(compiledTarget).toBe(pond.dither.target);
     expect(pond.renderer.getRenderTarget()).toBeNull();
-    const chime = pond.scene.getObjectByName("chime-hammer-head")!;
-    let root: THREE.Object3D = chime;
+    const pavilion = pond.scene.getObjectByName("pavilion-building-voxels")!;
+    let root: THREE.Object3D = pavilion;
     while (
       root.parent &&
       root.renderOrder === 60 &&
@@ -540,11 +542,13 @@ describe("mobile scene work budget", () => {
       callback();
     };
     advance();
-    expect(Boolean(pond.scene.getObjectByName("chime-hammer-head"))).toBe(
-      false,
-    );
+    expect(
+      Boolean(pond.scene.getObjectByName("pavilion-building-voxels")),
+    ).toBe(false);
     runIdle();
-    expect(Boolean(pond.scene.getObjectByName("chime-hammer-head"))).toBe(true);
+    expect(
+      Boolean(pond.scene.getObjectByName("pavilion-building-voxels")),
+    ).toBe(true);
     pond.setNavigation(
       { page: "works", selected: "lanbridge", detail: null },
       5900,
@@ -636,9 +640,9 @@ describe("mobile scene work budget", () => {
     // Sample the same in-flight phase after the approximately 2.8x speedup.
     advance(7);
     expect(pond.debug().travelling).toBe(true);
-    expect(Boolean(pond.scene.getObjectByName("chime-hammer-head"))).toBe(
-      false,
-    );
+    expect(
+      Boolean(pond.scene.getObjectByName("pavilion-building-voxels")),
+    ).toBe(false);
     pond.dispose();
   });
 
@@ -670,9 +674,9 @@ describe("mobile scene work budget", () => {
 
   it("does not construct offscreen project models at home startup", () => {
     const pond = create();
-    expect(Boolean(pond.scene.getObjectByName("chime-hammer-head"))).toBe(
-      false,
-    );
+    expect(
+      Boolean(pond.scene.getObjectByName("pavilion-building-voxels")),
+    ).toBe(false);
     expect(Boolean(pond.scene.getObjectByName("bamboo-fixed-script"))).toBe(
       false,
     );
@@ -690,15 +694,15 @@ describe("mobile scene work budget", () => {
   it("constructs only nearby models and binds their occlusion layers before drawing", () => {
     const pond = create("works");
     frame(performance.now() + 100);
-    expect(Boolean(pond.scene.getObjectByName("chime-hammer-head"))).toBe(
-      false,
-    );
+    expect(
+      Boolean(pond.scene.getObjectByName("pavilion-building-voxels")),
+    ).toBe(false);
     const [id, job] = idleJobs.entries().next().value!;
     idleJobs.delete(id);
     job();
-    const chime = pond.scene.getObjectByName("chime-hammer-head");
-    expect(Boolean(chime)).toBe(true);
-    expect(chime?.renderOrder).toBe(60);
+    const pavilion = pond.scene.getObjectByName("pavilion-building-voxels");
+    expect(Boolean(pavilion)).toBe(true);
+    expect(pavilion?.renderOrder).toBe(60);
     expect(Boolean(pond.scene.getObjectByName("bamboo-fixed-script"))).toBe(
       false,
     );

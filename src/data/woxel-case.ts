@@ -29,7 +29,11 @@ export const woxelProject = {
     },
     {
       title: "手工操作和助手编辑进入同一份历史",
-      text: "网页助手能根据文字、图片或参考模型编辑场景，也可以通过浏览器授权让本机 Agent 使用同一套 MCP 工具。网页助手一轮回复中的连续操作归为一个撤销步骤，和手工操作一起显示在历史窗口中。",
+      text: "在「网站对话」里给当前场景发送文字、参考图或参考模型，可以请助手检查或编辑体素。对话会显示所用工具和回复。助手在一轮对话中完成的编辑归为一个撤销步骤，和手工操作一起列入历史。",
+    },
+    {
+      title: "把本机 Agent 连到当前场景",
+      text: "在浏览器完成授权后，可以用本机 Agent 经 MCP 读取和编辑场景。潮钟港从空场景搭建，分件模型可以下载回编辑器，继续调整报时塔、潮轮和领港船。",
     },
     {
       title: "为三种用途准备不同的输出",
@@ -51,9 +55,15 @@ export const woxelProject = {
       layout: "wide",
     },
     {
-      title: "让 Agent 参与同一座场景",
-      media: ["woxel-tideclock-harbor"],
+      title: "在网页编辑器里和助手对话",
+      media: ["woxel-web-assistant"],
       decisions: [3],
+      layout: "wide",
+    },
+    {
+      title: "用本机 Agent 搭建潮钟港",
+      media: ["woxel-tideclock-harbor"],
+      decisions: [4],
       layout: "left",
     },
     {
@@ -63,7 +73,7 @@ export const woxelProject = {
         "woxel-bead-lantern",
         "woxel-game-shrine",
       ],
-      decisions: [4],
+      decisions: [5],
       layout: "wide",
     },
   ],

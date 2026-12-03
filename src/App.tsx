@@ -18,7 +18,8 @@ import {
   isProjectId,
   commitNavigation,
   navigationUrl,
-  parseLocation,
+  restoreNavigation,
+  galleryOrder,
   writeHistorySafely,
   type NavigationState,
 } from "./navigation";
@@ -39,12 +40,8 @@ import {
   leafEdge,
 } from "./scene/motion";
 
-const initial = () => {
-  const state = parseLocation(location.pathname, location.search);
-  if (history.state?.folio && isProjectId(history.state.selected))
-    state.selected = history.state.selected;
-  return state;
-};
+const restoreLocation = () =>
+  restoreNavigation(location.pathname, location.search, history.state);
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const indexOf = (id: ProjectId) => projects.findIndex((p) => p.id === id);
 const imageSource = (item: Media) =>
@@ -555,7 +552,9 @@ export default function App() {
 }
 function Portfolio() {
   const audio = useSound();
-  const [nav, setNav] = useState<NavigationState>(initial),
+  const [nav, setNav] = useState<NavigationState>(
+      () => restoreLocation().state,
+    ),
     [size, setSize] = useState({ w: innerWidth, h: innerHeight });
   const [ready, setReady] = useState(false),
     [loadingPresent, setLoadingPresent] = useState(true),
@@ -580,9 +579,8 @@ function Portfolio() {
     hoveredRef = useRef<ProjectId | null>(null),
     readyRef = useRef(false);
   const scrollMemory = useRef(
-      history.state?.folio && Number.isFinite(history.state.scroll)
-        ? history.state.scroll
-        : indexOf(nav.selected) * galleryStride(innerWidth),
+      restoreLocation().scroll ??
+        indexOf(nav.selected) * galleryStride(innerWidth),
     ),
     lastScroll = useRef({ x: scrollMemory.current, time: performance.now() });
   const velocityTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
@@ -839,11 +837,13 @@ function Portfolio() {
     ]);
   }, [ready, nav.page, nav.detail, current]);
   useEffect(() => {
-    if (!history.state?.folio)
+    if (history.state?.galleryOrder !== galleryOrder)
       writeHistorySafely(
         history,
         {
+          ...history.state,
           folio: true,
+          galleryOrder,
           scroll: scrollMemory.current,
           selected: navRef.current.selected,
         },
@@ -851,11 +851,9 @@ function Portfolio() {
         true,
       );
     const pop = () => {
-      const next = initial();
-      if (history.state?.selected) next.selected = history.state.selected;
+      const { state: next, scroll } = restoreLocation();
       scrollMemory.current =
-        history.state?.scroll ??
-        indexOf(next.selected) * galleryStride(innerWidth);
+        scroll ?? indexOf(next.selected) * galleryStride(innerWidth);
       navRef.current = next;
       setNav(next);
     };

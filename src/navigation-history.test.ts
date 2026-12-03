@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { commitNavigation } from "./navigation";
+import {
+  commitNavigation,
+  galleryOrder,
+  restoreNavigation,
+} from "./navigation";
 
 describe("navigation survives browser history failures", () => {
   it.each([false, true])(
@@ -49,6 +53,7 @@ describe("navigation survives browser history failures", () => {
       {
         state: {
           folio: true,
+          galleryOrder,
           scroll: 1529,
           selected: "moce-film",
           detailEntry: true,
@@ -56,5 +61,31 @@ describe("navigation survives browser history failures", () => {
         url: "/works/moce-film",
       },
     ]);
+  });
+});
+
+describe("gallery order changes", () => {
+  it("reanchors a previously saved focus link to its new leaf", () => {
+    expect(
+      restoreNavigation("/works", "?focus=woxel", {
+        folio: true,
+        selected: "worldmaker",
+        scroll: 2000,
+      }),
+    ).toEqual({
+      state: { page: "works", selected: "worldmaker", detail: null },
+      scroll: undefined,
+    });
+  });
+
+  it("restores the saved scroll for the current gallery order", () => {
+    expect(
+      restoreNavigation("/works", "?focus=woxel", {
+        folio: true,
+        galleryOrder,
+        selected: "worldmaker",
+        scroll: 290,
+      }).scroll,
+    ).toBe(290);
   });
 });
