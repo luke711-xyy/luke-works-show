@@ -29,14 +29,14 @@ BASE_URL=https://works.luke-xu.asia node scripts/verify-media.mjs
 - 锦鲤带透明胸鳍和尾鳍、立起的背鳍及头部细节；游过的水面留下扩散、淡出的抖色涟漪。
 - 随鱼进入横向作品长卷。滚轮、触控板、手机横滑、方向键与底部导航均可游览。
 - 点击项目荷叶进入纵向详情。关闭或浏览器后退恢复长卷位置。
-- 截图默认抖色，点击后可以切换清晰原图；宣传片按需加载，使用离线抖色版本。
+- 案例截图保留产品原色，点击可放大查看；宣传片按需加载。
 - 系统减少动态设置降低场景运动；WebGL 不可用时显示静态降级入口，仍可访问全部作品。
 
 ## 修改内容
 
-`src/data/projects.ts` 管理名称、介绍、关键选择、链接与封面顺序。`src/data/media-captions.ts` 按图片 ID 管理独立说明，图片序号跟随项目内的实际展示顺序。原始材料保留在 `screenshots for use/` 和 `各项目亮点.docx`，网站不修改它们。
+`src/data/projects.ts` 汇总各案例。MOSIC 与 Woxel 的正文、章节和出处分别在 `src/data/mosic-case.ts` 与 `src/data/woxel-case.ts`。两者的 `*-media.json` 按阅读顺序列出画面、说明和素材来源，文件位于 `public/project-media/`。替换这批画面后运行 `npm run assets:responsive` 生成手机版本。
 
-更新截图后运行 `npm run assets`：需要本机 `ffmpeg`，脚本输出 `public/media/` 和媒体清单，并在运行前后校验所有源文件 SHA-256。已生成的媒体随网站交付，正常构建不需要原始材料或 ffmpeg。
+首批素材保存在 `screenshots for use/` 和 `各项目亮点.docx`，对应说明由 `src/data/media-captions.ts` 管理。更新首批截图后可用本机 `ffmpeg` 运行 `npm run assets`。脚本输出 `public/media/` 和媒体清单，并在运行前后校验源文件 SHA-256。已生成的媒体随网站交付，正常构建无需原始材料或 ffmpeg。
 
 `node scripts/prepare-art.mjs` 生成字形抖色蒙版、静态降级图并从 Google Fonts 官方源获取本地 Noto Serif SC 子集。只有更新展示文字或美术资源时才需要运行；网站运行时不请求远程字体。字体授权在 `public/fonts/OFL.txt`。
 

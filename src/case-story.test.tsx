@@ -6,12 +6,16 @@ import { mediaFor, projects } from "./data/projects";
 
 describe("editorial case-study composition", () => {
   it.each(projects)(
-    "retains every original paragraph and image in viewer order for $title",
+    "renders every paragraph and image in viewer order for $title",
     (project) => {
       const media = mediaFor(project.id);
       const html = renderToStaticMarkup(
         createElement(CaseStory, { project, open: () => {} }),
       );
+      for (const { label, href } of project.sources ?? []) {
+        expect(html).toContain(label);
+        expect(html).toContain(href);
+      }
       for (const text of [
         ...project.introduction,
         ...project.decisions.flatMap((decision) => [

@@ -5,6 +5,20 @@ import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+export async function readRefreshedCaseMedia() {
+  const manifests = await Promise.all(
+    ["mosic", "woxel"].map(async (name) =>
+      JSON.parse(
+        await fs.readFile(
+          path.join(root, "src/data", `${name}-media.json`),
+          "utf8",
+        ),
+      ),
+    ),
+  );
+  return manifests.flat();
+}
+
 export async function prepareResponsiveMedia() {
   const manifest = JSON.parse(
     await fs.readFile(path.join(root, "public/media/manifest.json"), "utf8"),
@@ -14,7 +28,11 @@ export async function prepareResponsiveMedia() {
   const mobile = {};
   let desktopBytes = 0,
     mobileBytes = 0;
-  for (const item of Object.values(manifest).flat()) {
+  const items = [
+    ...Object.values(manifest).flat(),
+    ...(await readRefreshedCaseMedia()),
+  ];
+  for (const item of items) {
     if (item.kind !== "image") continue;
     // Keep original colors and smooth gradients: detail screenshots are not
     // part of the pond's Bayer rendering pipeline.

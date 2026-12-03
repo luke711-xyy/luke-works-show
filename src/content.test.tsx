@@ -81,7 +81,6 @@ describe("per-image figure information", () => {
     expect(html).toContain('<source media="(max-width: 639px)"');
     expect(html).toContain('srcSet="/media-mobile/cover-clear-720.hash.webp"');
     expect(html).toContain(`src="${item.clear}"`);
-    expect(html).not.toContain(item.dither);
   });
 
   it.each(
@@ -101,7 +100,7 @@ describe("per-image figure information", () => {
         }),
       );
       expect(html).toContain(`src="${item.clear}"`);
-      expect(html).not.toContain(item.dither);
+      if (item.dither) expect(html).not.toContain(item.dither);
     }
   });
 });

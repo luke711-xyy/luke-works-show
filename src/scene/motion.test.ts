@@ -31,11 +31,26 @@ describe("navigation and project truth", () => {
     expect(parseLocation("/works/%E0%A4%A", "").detail).toBeNull();
     expect(parseLocation("/", "?focus=unknown").selected).toBe("mosic");
   });
+  it.each(["worldmaker", "woxel"])(
+    "resolves %s detail and focus links to Woxel",
+    (slug) => {
+      const detail = parseLocation(`/works/${slug}`, "");
+      const focus = parseLocation("/works", `?focus=${slug}`);
+      expect(detail).toEqual({
+        page: "works",
+        selected: "worldmaker",
+        detail: "worldmaker",
+      });
+      expect(focus).toEqual({ ...detail, detail: null });
+      expect(navigationUrl(detail)).toBe("/works/woxel");
+      expect(navigationUrl(focus)).toBe("/works?focus=woxel");
+    },
+  );
   it("has eight distinct work entries with supplied media", () => {
     expect(new Set(projects.map((p) => p.id)).size).toBe(8);
     for (const p of projects) {
       expect(mediaFor(p.id).length).toBeGreaterThan(0);
-      expect(p.decisions).toHaveLength(3);
+      expect(p.decisions.length).toBeGreaterThanOrEqual(3);
       expect(p.repo).toMatch(/^https:\/\/github.com\/luke711-xyy\//);
     }
     expect(mediaFor("moce-film")[0].kind).toBe("video");

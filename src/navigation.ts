@@ -9,29 +9,32 @@ export function isProjectId(
 ): value is ProjectId {
   return projectIds.includes(value as ProjectId);
 }
+function projectFromSlug(slug: string | null): ProjectId | null {
+  if (slug === "woxel") return "worldmaker";
+  return isProjectId(slug) ? slug : null;
+}
+function projectSlug(id: ProjectId) {
+  return id === "worldmaker" ? "woxel" : id;
+}
 export function parseLocation(path: string, search: string): NavigationState {
-  let detail = "";
+  let slug = "";
   try {
-    detail = decodeURIComponent(path.split("/")[2] ?? "");
+    slug = decodeURIComponent(path.split("/")[2] ?? "");
   } catch {}
-  const focus = new URLSearchParams(search).get("focus");
-  const selected = isProjectId(detail)
-    ? detail
-    : isProjectId(focus)
-      ? focus
-      : "mosic";
+  const detail = projectFromSlug(slug);
+  const focus = projectFromSlug(new URLSearchParams(search).get("focus"));
   return {
     page: path.startsWith("/works") ? "works" : "pond",
-    selected,
-    detail: path.startsWith("/works/") && isProjectId(detail) ? detail : null,
+    selected: detail ?? focus ?? "mosic",
+    detail: path.startsWith("/works/") ? detail : null,
   };
 }
 export function navigationUrl(state: NavigationState) {
   return state.page === "pond"
     ? "/"
     : state.detail
-      ? `/works/${state.detail}`
-      : `/works?focus=${state.selected}`;
+      ? `/works/${projectSlug(state.detail)}`
+      : `/works?focus=${projectSlug(state.selected)}`;
 }
 
 export function writeHistorySafely(

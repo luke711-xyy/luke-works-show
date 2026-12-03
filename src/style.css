@@ -6,7 +6,7 @@
 }
 @font-face {
   font-family: Folio Serif;
-  src: url("/fonts/folio-serif.woff2?v=2") format("woff2");
+  src: url("/fonts/folio-serif.woff2?v=3") format("woff2");
   font-weight: 400 700;
   font-display: swap;
 }
@@ -670,6 +670,8 @@ svg {
 }
 .case-links {
   display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   gap: 32px;
   margin-bottom: 33px;
 }
@@ -686,6 +688,9 @@ svg {
 .case-links a:hover {
   color: #785069;
   border-color: currentColor;
+}
+.case-content:has(.case-story[data-expanded]) .case-links a {
+  font-size: 0.875rem;
 }
 .case-links svg {
   width: 17px;
@@ -764,6 +769,52 @@ svg {
   --case-section-gap: 80px;
   --case-column-gap: 48px;
 }
+.case-story[data-expanded] .case-media figcaption {
+  font-size: 13px;
+}
+.case-story[data-expanded] :is(.case-introduction, .decision) p {
+  font-size: 1rem;
+  line-height: 1.85;
+}
+.case-chapter-heading,
+.case-sources h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.case-chapter-heading {
+  max-width: 890px;
+  margin: 0 auto 26px;
+  padding-top: 22px;
+  border-top: 1px solid #71705b55;
+}
+.case-sources {
+  max-width: 890px;
+  margin: 0 auto;
+}
+.case-sources h2 {
+  font-size: 1.35rem;
+  margin: 0 0 16px;
+}
+.case-sources ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.case-sources a {
+  display: inline-block;
+  padding: 4px 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.case-sources a:hover {
+  color: #785069;
+}
 .case-chapter {
   display: flow-root;
   margin: 0 auto var(--case-section-gap);
@@ -814,6 +865,17 @@ svg {
 }
 .case-plates > .case-media:nth-child(even) {
   margin-top: 64px;
+}
+.case-story[data-expanded] .case-plates > .case-media {
+  margin-top: 0;
+}
+.case-story[data-expanded] .media-wide .case-plates:has(> :only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 960px) {
+  .case-story[data-expanded] .case-plates:has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 .decision {
   display: flow-root;
@@ -1166,7 +1228,7 @@ svg {
     margin-bottom: 25px;
   }
   .case-links {
-    gap: 27px;
+    gap: 12px 24px;
     margin-bottom: 28px;
   }
   .case-links a {

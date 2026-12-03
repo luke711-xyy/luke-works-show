@@ -1,0 +1,74 @@
+[
+  {
+    "id": "woxel-cloud-station-cover",
+    "kind": "image",
+    "source": "https://woxel.luke-xu.asia/release/art/cover.jpg",
+    "clear": "/project-media/woxel/woxel-cloud-station-cover.6ac048c8df6d.jpg",
+    "width": 1200,
+    "height": 630,
+    "caption": "Woxel 官方发布图。云渡驿悬在云层间，下方是从浮岛垂落的瀑布。"
+  },
+  {
+    "id": "woxel-editor-entity",
+    "kind": "image",
+    "source": "https://woxel.luke-xu.asia/release/atlas/editor-entity.webp",
+    "clear": "/project-media/woxel/woxel-editor-entity.9de22b307d38.webp",
+    "width": 1680,
+    "height": 1050,
+    "caption": "编辑器实景。左侧零件树列出云渡驿的部件，右侧可预览和编辑选中的飞檐楼阁。"
+  },
+  {
+    "id": "woxel-editor-import",
+    "kind": "image",
+    "source": "https://woxel.luke-xu.asia/release/atlas/editor-import.webp",
+    "clear": "/project-media/woxel/woxel-editor-import.8c2290f38011.webp",
+    "width": 1680,
+    "height": 1050,
+    "caption": "导入窗口显示网格转换后的体素预览，可以先调整分辨率再加入场景。"
+  },
+  {
+    "id": "woxel-editor-palette",
+    "kind": "image",
+    "source": "https://woxel.luke-xu.asia/release/atlas/editor-palette.webp",
+    "clear": "/project-media/woxel/woxel-editor-palette.ac9ed1d7e7ab.webp",
+    "width": 1296,
+    "height": 810,
+    "caption": "编辑器内的 MARD 221 色卡用于限色和重新分配颜色。"
+  },
+  {
+    "id": "woxel-tideclock-harbor",
+    "kind": "image",
+    "source": "https://woxel.luke-xu.asia/release/art/tideclock-harbor.webp",
+    "clear": "/project-media/woxel/woxel-tideclock-harbor.2231989b4839.webp",
+    "width": 720,
+    "height": 598,
+    "caption": "潮钟港。由本机 Agent 经 MCP 从空场景搭建，使用 32 种 MARD 色与 50,778 个体素。"
+  },
+  {
+    "id": "woxel-print-card-stand",
+    "kind": "image",
+    "source": "https://woxel.luke-xu.asia/release/uses/ridge-card-stand.webp",
+    "clear": "/project-media/woxel/woxel-print-card-stand.ab1eb54e63b8.webp",
+    "width": 1080,
+    "height": 810,
+    "caption": "山峦名片座的模型渲染。发布页提供 STL 文件，可在切片软件中设置朝向和支撑。"
+  },
+  {
+    "id": "woxel-bead-lantern",
+    "kind": "image",
+    "source": "https://woxel.luke-xu.asia/release/uses/lantern-parts.webp",
+    "clear": "/project-media/woxel/woxel-bead-lantern.67e6da0f7ffd.webp",
+    "width": 1100,
+    "height": 825,
+    "caption": "巷口花灯的拼豆拆件示意。三片灯身通过独立的 H 型扣装配。"
+  },
+  {
+    "id": "woxel-game-shrine",
+    "kind": "image",
+    "source": "https://woxel.luke-xu.asia/release/uses/moon-tide-shrine.webp",
+    "clear": "/project-media/woxel/woxel-game-shrine.44e5773831d9.webp",
+    "width": 1080,
+    "height": 810,
+    "caption": "月潮珠龛的模型渲染。可下载 GLB 作为游戏场景道具。"
+  }
+]

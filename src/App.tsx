@@ -261,15 +261,10 @@ export function MediaFigure({
 }
 // Curated reading groups keep screenshots next to the choices they illustrate.
 // Media indices follow mediaFor's cover-first order, also used by the viewer.
-const caseChapters: Record<
-  ProjectId,
-  { media: number[]; decisions: number[]; layout: "left" | "right" | "wide" }[]
-> = {
-  mosic: [
-    { media: [0], decisions: [], layout: "right" },
-    { media: [1], decisions: [0, 1], layout: "left" },
-    { media: [2, 3], decisions: [2], layout: "wide" },
-  ],
+type CaseChapter = Omit<NonNullable<Project["chapters"]>[number], "media"> & {
+  media: number[];
+};
+const legacyCaseChapters: Partial<Record<ProjectId, CaseChapter[]>> = {
   "meet-countdown": [
     { media: [0], decisions: [], layout: "wide" },
     { media: [1], decisions: [0, 1], layout: "right" },
@@ -279,11 +274,6 @@ const caseChapters: Record<
     { media: [0], decisions: [], layout: "right" },
     { media: [1, 2], decisions: [0, 1], layout: "wide" },
     { media: [3, 4, 5], decisions: [2], layout: "left" },
-  ],
-  worldmaker: [
-    { media: [0], decisions: [], layout: "wide" },
-    { media: [1], decisions: [0], layout: "left" },
-    { media: [2, 3], decisions: [1, 2], layout: "wide" },
   ],
   "moce-film": [
     { media: [0], decisions: [], layout: "wide" },
@@ -309,6 +299,15 @@ export function CaseStory({
 }) {
   const media = mediaFor(project.id);
   const images = imageSequence(media);
+  const chapters =
+    project.chapters?.map((chapter) => ({
+      ...chapter,
+      media: chapter.media.map((id) =>
+        media.findIndex((item) => item.id === id),
+      ),
+    })) ??
+    legacyCaseChapters[project.id] ??
+    [];
   // This unusually tall voice-message screenshot needs more narrative beside
   // it; the homepage remains a generous establishing view before that group.
   const introductionChapter = project.id === "meet-countdown" ? 1 : 0;
@@ -326,22 +325,29 @@ export function CaseStory({
     ) : null;
   };
   return (
-    <div className="case-story" data-project={project.id}>
-      {caseChapters[project.id].map((chapter, index) => {
+    <div
+      className="case-story"
+      data-project={project.id}
+      data-expanded={project.chapters ? "" : undefined}
+    >
+      {chapters.map((chapter, index) => {
         const inset = chapter.layout !== "wide";
         const lead = chapter.media[0];
+        const heading = chapter.title;
         return (
           <section
             key={index}
             className={`case-chapter media-${chapter.layout} ${index === 0 ? "case-opening" : ""} ${lead !== undefined && media[lead]?.width < media[lead]?.height ? "has-portrait" : ""}`}
             aria-label={
-              index === introductionChapter
+              heading ??
+              (index === introductionChapter
                 ? "关于这个作品"
                 : chapter.decisions.length
                   ? "关键设计与实现选择"
-                  : undefined
+                  : undefined)
             }
           >
+            {heading && <h2 className="case-chapter-heading">{heading}</h2>}
             {(inset || index === 0) && lead !== undefined && (
               <div className="case-visual">{figure(lead)}</div>
             )}
@@ -372,6 +378,20 @@ export function CaseStory({
           </section>
         );
       })}
+      {project.sources?.length ? (
+        <section className="case-sources" aria-labelledby="case-sources-title">
+          <h2 id="case-sources-title">项目资料</h2>
+          <ul>
+            {project.sources.map(({ href, label }) => (
+              <li key={href}>
+                <a href={href} target="_blank" rel="noopener noreferrer">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }
@@ -449,7 +469,7 @@ function ProjectDetail({
             <p className="case-summary">{project.summary}</p>
             <div className="case-links">
               <a href={project.repo} target="_blank" rel="noopener noreferrer">
-                查看源码
+                {project.repoLabel ?? "查看源码"}
                 <Icon name="arrow" />
               </a>
               {project.demo && (
@@ -458,10 +478,20 @@ function ProjectDetail({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  打开作品
+                  {project.demoLabel ?? "打开作品"}
                   <Icon name="arrow" />
                 </a>
               )}
+              {project.actions?.map(({ href, label }) => (
+                <a
+                  key={href}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {label}
+                </a>
+              ))}
             </div>
             <p className="case-medium">{project.medium}</p>
           </header>
@@ -772,9 +802,16 @@ function Portfolio() {
       for (const button of projectButtons.current.values())
         button.style.visibility = "visible";
     }
-    document.title = nav.detail
-      ? `${getProject(nav.detail).title} · Luke`
-      : "Luke · 一池作品";
+    const project = nav.detail ? getProject(nav.detail) : null;
+    document.title = project ? `${project.title} · Luke` : "Luke · 一池作品";
+    const description = document.querySelector<HTMLMetaElement>(
+      'meta[name="description"]',
+    );
+    if (description) {
+      description.dataset.defaultContent ??= description.content;
+      description.content =
+        project?.description ?? description.dataset.defaultContent;
+    }
     if (fallback) {
       root.current?.style.setProperty(
         "--home-x",

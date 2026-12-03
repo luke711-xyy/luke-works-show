@@ -1,6 +1,10 @@
 import manifest from "./media.generated.json";
 import mobileManifest from "./media-responsive.generated.json";
 import { mediaCaptions } from "./media-captions";
+import { mosicProject } from "./mosic-case";
+import mosicMedia from "./mosic-media.json";
+import { woxelProject } from "./woxel-case";
+import woxelMedia from "./woxel-media.json";
 
 export type ProjectId =
   | "mosic"
@@ -16,57 +20,41 @@ export type Media = {
   kind: "image" | "video";
   source: string;
   clear?: string;
-  dither: string;
+  dither?: string;
   poster?: string;
   mobile?: { src: string; width: number; height: number };
   width: number;
   height: number;
   caption: string;
 };
+type ProjectLink = { label: string; href: string };
 export type Project = {
   id: ProjectId;
   title: string;
   chinese: string;
   summary: string;
+  description?: string;
   introduction: string[];
   decisions: { title: string; text: string }[];
   repo: string;
+  repoLabel?: string;
   demo?: string;
+  demoLabel?: string;
+  actions?: ProjectLink[];
+  sources?: ProjectLink[];
+  chapters?: {
+    title?: string;
+    media: string[];
+    decisions: number[];
+    layout: "left" | "right" | "wide";
+  }[];
   cover: string;
   medium: string;
   accent: string;
 };
 
 export const projects: Project[] = [
-  {
-    id: "mosic",
-    title: "MOSIC",
-    chinese: "音乐星球",
-    medium: "音乐 · 生成视觉 · 交互产品",
-    accent: "#927289",
-    summary: "顺着一首喜欢的歌，遇见另一个人的宇宙。",
-    introduction: [
-      "音乐产品很擅长回答“下一首听什么”。MOSIC 关注另一个问题：谁也喜欢这首歌，他们还在听什么？",
-      "选入的歌曲塑造自己的音乐星球。点击“撞歌”，沿着同一首歌访问别人的星球、歌曲与公开 Moments，再从下一首歌继续漫游。连接发生在音乐之中，探索可以保持轻缓。",
-    ],
-    decisions: [
-      {
-        title: "让歌曲承担连接",
-        text: "同歌通道把选择了同一首歌的人联系起来。浏览、留下足迹与继续漫游组成连续体验，音乐始终是探索的起点。",
-      },
-      {
-        title: "把音乐映射为可辨识的外观",
-        text: "曲风、情绪、节奏等特征进入确定性的视觉参数映射，驱动星球形态、纹理与运动。像素网格、阈值和色阶共同形成 dithering 语言。",
-      },
-      {
-        title: "让复杂画面保持连续",
-        text: "共享 WebGL 绘制通道，复用纹理与材质单元；指针扰动与漫游转场在同一视觉体系中衔接。",
-      },
-    ],
-    repo: "https://github.com/luke711-xyy/moodverse-care/tree/codex/music-cockpit-ui",
-    demo: "https://moodverse-care.pages.dev/",
-    cover: "0cc3c8893559d97a4c8d83567c51d903.png",
-  },
+  mosicProject,
   {
     id: "meet-countdown",
     title: "Meet Countdown",
@@ -124,35 +112,7 @@ export const projects: Project[] = [
     repo: "https://github.com/luke711-xyy/Water-Reminder",
     cover: "b195d1b3b2c5d7c544e03377ecdf0663.png",
   },
-  {
-    id: "worldmaker",
-    title: "Moce Worldmaker",
-    chinese: "莫测造境",
-    medium: "浏览器创作工具 · 体素",
-    accent: "#a57155",
-    summary: "把一个模型，变成可以重新搭建的体素世界。",
-    introduction: [
-      "面向立体拼豆与 3D 打印创作的浏览器体素编辑器。导入已有模型后，仍然可以拆分、装配、改色和继续编辑。",
-      "文件树与装配关系帮助组织复杂对象；切片把空间结构转为可执行的二维图纸，模型导出则连接后续创作工具。",
-    ],
-    decisions: [
-      {
-        title: "导入之后仍然可编辑",
-        text: "支持 GLB／GLTF、OBJ 与 STL 模型体素化，并提供实体、部件与装配组织。体素化工作由 Worker 承接，避免把重计算堆在界面线程。",
-      },
-      {
-        title: "让作品能够走出浏览器",
-        text: "支持 STL、GLB、VOX 模型导出，以及 PNG／JPG／PDF 切片图纸和模型切片打包。",
-      },
-      {
-        title: "把 Agent 接进编辑现场",
-        text: "通过 MCP 将 Agent 接入编辑器，以本地配对桥接和原子体素程序操作场景，并接入撤销栈；图生模型可作为独立创作流程。",
-      },
-    ],
-    repo: "https://github.com/luke711-xyy/moce-worldmaker",
-    demo: "https://moce.luke-xu.asia/",
-    cover: "SCR-20261019-pdbk.png",
-  },
+  woxelProject,
   {
     id: "moce-film",
     title: "Moce Designer",
@@ -270,18 +230,26 @@ export const projects: Project[] = [
 
 export const projectIds = projects.map((p) => p.id);
 export const getProject = (id: ProjectId) => projects.find((p) => p.id === id)!;
+const updatedMedia = { mosic: mosicMedia, worldmaker: woxelMedia };
+const legacyMedia = manifest as Partial<
+  Record<ProjectId, Omit<Media, "caption" | "mobile">[]>
+>;
+const responsiveMedia: Record<string, Media["mobile"]> = mobileManifest;
+
 export const mediaFor = (id: ProjectId): Media[] => {
-  const items = (
-    (manifest as unknown as Record<string, Omit<Media, "caption">[]>)[id] ?? []
-  ).slice();
+  const items: Media[] =
+    id === "mosic" || id === "worldmaker"
+      ? (updatedMedia[id] as Omit<Media, "mobile">[])
+      : (legacyMedia[id] ?? []).map((item) => ({
+          ...item,
+          caption: mediaCaptions[item.id],
+        }));
   const cover = getProject(id).cover;
   return items
+    .slice()
     .sort((a, b) => (a.source === cover ? -1 : b.source === cover ? 1 : 0))
     .map((item) => ({
       ...item,
-      mobile: (mobileManifest as Record<string, NonNullable<Media["mobile"]>>)[
-        item.id
-      ],
-      caption: mediaCaptions[item.id],
+      mobile: responsiveMedia[item.id],
     }));
 };

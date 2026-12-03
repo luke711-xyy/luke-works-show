@@ -30,9 +30,12 @@ await sharp(path.join(root, "docs/concepts/pond-concept.png"))
   .toFile(path.join(art, "pond-fallback.webp"));
 const copy = (
   await Promise.all(
-    ["src/App.tsx", "src/data/projects.ts"].map((f) =>
-      fs.readFile(path.join(root, f), "utf8"),
-    ),
+    [
+      "src/App.tsx",
+      "src/data/projects.ts",
+      "src/data/mosic-case.ts",
+      "src/data/woxel-case.ts",
+    ].map((f) => fs.readFile(path.join(root, f), "utf8")),
   )
 ).join("");
 const ascii = Array.from({ length: 95 }, (_, i) =>

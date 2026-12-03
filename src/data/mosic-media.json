@@ -1,0 +1,65 @@
+[
+  {
+    "id": "mosic-cockpit",
+    "kind": "image",
+    "source": "MOSIC 桌面驾驶舱实机截图",
+    "clear": "/project-media/mosic/cockpit.52ccc7f9b2af.webp",
+    "width": 1920,
+    "height": 1246,
+    "caption": "星图与舰载副驾同屏。副驾收起后，可在舷窗右上角继续通讯。"
+  },
+  {
+    "id": "mosic-onboarding",
+    "kind": "image",
+    "source": "MOSIC 首次登舰引导实机截图",
+    "clear": "/project-media/mosic/onboarding.fd6041d3a3f1.webp",
+    "width": 1280,
+    "height": 720,
+    "caption": "首次登舰时选入三首歌，在确认前预览星球随选曲变化的样子。"
+  },
+  {
+    "id": "mosic-shared-track",
+    "kind": "image",
+    "source": "原作品集使用的 MOSIC 撞歌实机截图",
+    "clear": "/project-media/mosic/shared-track.1012168f4608.webp",
+    "width": 1920,
+    "height": 1255,
+    "caption": "撞歌界面。可以沿着一首共同选过的歌，找到其他听众的公开星球。"
+  },
+  {
+    "id": "mosic-copilot",
+    "kind": "image",
+    "source": "MOSIC 桌面副驾实机截图",
+    "clear": "/project-media/mosic/copilot.63ebf68a2e9f.webp",
+    "width": 1920,
+    "height": 1246,
+    "caption": "展开副驾后，推荐出现在播放卡片中。按住说话时可查看实时转写，校对后再发送。"
+  },
+  {
+    "id": "mosic-mac-connection",
+    "kind": "image",
+    "source": "MOSIC v0.1.5 · Mac 副驾连接实机截图",
+    "clear": "/project-media/mosic/mac-connection.417dee665186.webp",
+    "width": 1840,
+    "height": 1436,
+    "caption": "Mac 连接设置。可以选择本机模型、API 或已登录的命令行订阅。图中显示 Codex CLI 的配置界面。"
+  },
+  {
+    "id": "mosic-offline-radio",
+    "kind": "image",
+    "source": "MOSIC v0.1.5 · Mac 离线电台实机截图",
+    "clear": "/project-media/mosic/offline-radio.83c3329d5bfb.webp",
+    "width": 1840,
+    "height": 1436,
+    "caption": "站点暂时离线时，Mac 应用切换到本机电台，可打开已有的历史记录。"
+  },
+  {
+    "id": "mosic-planet",
+    "kind": "image",
+    "source": "原作品集使用的 MOSIC 个人星球实机截图",
+    "clear": "/project-media/mosic/planet.43386d82f7df.webp",
+    "width": 1920,
+    "height": 1250,
+    "caption": "个人星球航行视图。歌曲围绕主星运行，窗下仪表随驾驶舱保留。"
+  }
+]
